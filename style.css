@@ -1,0 +1,264 @@
+/* Ironheist: the game's own colours. A desert at dusk (rust, sand, brass)
+   over the dark of a menu panel, as in the game's menus. */
+:root {
+  --night: #1a110d;
+  --panel: #241712;
+  --panel-2: #33211a;
+  --edge: #4a3026;
+  --sand: #e8c99a;
+  --rust: #b5532c;
+  --brass: #e0ad57;
+  --brass-light: #f4d08f;
+  --cream: #fff2d9;
+  --text: #f6ecdd;
+  --text-dim: #cdbba5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font-family: Georgia, "Palatino Linotype", "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 400; line-height: 1.1; }
+
+/* The wanted-poster letters. */
+.poster { font-family: "Rye", "Rockwell", "Courier New", serif; font-weight: 400; letter-spacing: 0.02em; }
+
+section { padding: 88px 0 0; }
+
+h2.poster {
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  color: var(--brass);
+  margin-bottom: 24px;
+}
+
+.note { color: var(--text-dim); font-size: 1rem; }
+
+/* ---------------------------------------------------------------- hero: the title screen */
+/* The title sits in the sky, top left, clear of the riders on the point. */
+.hero {
+  position: relative;
+  min-height: min(90vh, 760px);
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  background: var(--night);
+}
+
+.hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(160deg, rgba(26, 17, 13, 0.78) 0%, rgba(26, 17, 13, 0.35) 30%, rgba(26, 17, 13, 0) 52%),
+    linear-gradient(0deg, var(--night) 0%, rgba(26, 17, 13, 0) 26%);
+}
+
+.hero-inner {
+  position: relative;
+  padding-top: 64px;
+}
+
+.hero h1 {
+  font-size: clamp(3.6rem, 11vw, 7.5rem);
+  line-height: 0.95;
+  color: var(--cream);
+  text-shadow: 0 4px 0 #5a2a16, 0 0 30px rgba(224, 173, 87, 0.35);
+}
+
+.hero .sub {
+  margin: 14px 0 0;
+  max-width: 32ch;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  color: var(--sand);
+  font-style: italic;
+  text-shadow: 0 1px 10px rgba(26, 17, 13, 0.85), 0 0 2px rgba(26, 17, 13, 0.9);
+}
+
+/* ---------------------------------------------------------------- pitch */
+.pitch { padding-top: 56px; }
+
+.pitch p { max-width: 64ch; }
+
+.pitch .lead {
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.pitch p + p { color: var(--text-dim); }
+
+/* ---------------------------------------------------------------- a heist, step by step */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-left: 1px solid var(--edge);
+}
+
+.steps li {
+  padding: 4px 22px 28px;
+  border-right: 1px solid var(--edge);
+}
+
+.steps .n {
+  display: block;
+  font-family: "Rye", "Rockwell", serif;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: var(--rust);
+}
+
+.steps strong { display: block; margin: 8px 0 4px; color: var(--brass-light); }
+
+.steps p { margin: 0; color: var(--text-dim); font-size: 1.02rem; }
+
+/* ---------------------------------------------------------------- the crew: four plates, like the game's cards */
+.crew {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.crew li {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-top: 4px solid var(--brass);
+  border-radius: 3px;
+  padding: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.crew img {
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-bottom: 1px solid var(--edge);
+}
+
+.crew h3 {
+  margin: 14px 16px 0;
+  font-family: "Rye", "Rockwell", serif;
+  font-size: 1.35rem;
+  color: var(--cream);
+}
+
+.crew .kit {
+  margin: 2px 16px 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+.crew p { margin: 8px 16px 0; font-size: 0.98rem; line-height: 1.5; color: var(--text-dim); }
+
+.crew p strong { color: var(--text); font-weight: 600; }
+
+/* ---------------------------------------------------------------- gallery */
+.shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.shot { margin: 0; }
+
+.shot.wide { grid-column: 1 / -1; }
+
+.shot img {
+  width: 100%;
+  border-radius: 3px;
+  border: 1px solid var(--edge);
+}
+
+.shot figcaption { margin-top: 8px; font-size: 0.98rem; color: var(--text-dim); font-style: italic; }
+
+/* ---------------------------------------------------------------- looping clips */
+video.loop {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  border-radius: 3px;
+  border: 1px solid var(--edge);
+}
+
+.feature { margin: 0 0 28px; }
+
+/* ---------------------------------------------------------------- footer */
+footer { margin-top: 100px; padding: 40px 0 56px; border-top: 1px solid var(--panel-2); }
+
+.foot p { margin: 0 0 6px; color: var(--text-dim); font-size: 0.98rem; }
+
+.foot .sign {
+  font-size: 2rem;
+  color: var(--brass);
+  margin-bottom: 10px;
+}
+
+.foot .small { font-size: 0.85rem; opacity: 0.8; }
+
+/* ---------------------------------------------------------------- small screens */
+@media (max-width: 960px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .wrap { padding-left: 16px; padding-right: 16px; }
+  section { padding-top: 64px; }
+  .hero-img { object-position: 50% 60%; }
+  .hero-shade {
+    background:
+      linear-gradient(180deg, rgba(26, 17, 13, 0.8) 0%, rgba(26, 17, 13, 0.2) 45%, rgba(26, 17, 13, 0) 70%),
+      linear-gradient(0deg, var(--night) 0%, rgba(26, 17, 13, 0) 30%);
+  }
+  .hero-inner { padding-top: 40px; }
+  .shots { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; border-left: 0; }
+  .steps li { border-right: 0; border-top: 1px solid var(--edge); padding: 14px 0 18px; }
+}
+
+@media (max-width: 480px) {
+  .crew { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
